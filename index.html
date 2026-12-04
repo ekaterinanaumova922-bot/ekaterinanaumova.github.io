@@ -38,6 +38,28 @@
     padding: 10px;
     background: rgba(0, 50, 100, 0.3);
   }
+  .cyber-title {
+    text-align: center;
+    color: #00ffaa;
+    text-shadow: 0 0 10px #00ffaa;
+    font-size: 1.2em; /* На телефоне размер меньше */
+    margin-bottom: 20px;
+    border: 2px solid #00aaff; 
+    padding: 15px 10px;
+    background: rgba(0, 50, 100, 0.3);
+    border-radius: 8px;
+    font-family: 'Courier New', monospace; 
+    word-break: break-word;
+    line-height: 1.3;
+  }
+
+  @media (min-width: 768px) {
+    .cyber-title { font-size: 1.6em; padding: 20px; }
+  }
+  @media (min-width: 1200px) {
+    .cyber-title { font-size: 1.8em; }
+  }
+  
   .warning-box {
     background: rgba(255, 50, 50, 0.2);
     border: 1px solid #ff3366;
@@ -104,13 +126,9 @@
 &lt;/style&gt;
 
 &lt;div class=&quot;cyber-container&quot;&gt;
-&lt;div class=&quot;cyber-title&quot;&gt;
-╔═══════════════════╗
-       СИСТЕМА ЦИФРОВОГО 
-           
-           ГОРОДА ОНЛАЙН    
-╚═══════════════════╝
-&lt;/div&gt;
+<div class="cyber-title">
+СИСТЕМА ЦИФРОВОГО ГОРОДА ОНЛАЙН
+</div>
 
 &lt;div class=&quot;warning-box&quot;&gt;
 ⚠ &lt;strong&gt;КРИТИЧЕСКАЯ ТРЕВОГА&lt;/strong&gt;
