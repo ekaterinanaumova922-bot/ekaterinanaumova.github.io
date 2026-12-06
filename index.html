@@ -42,31 +42,63 @@
 
   /* --- ЗАГОЛОВОК --- */
   .cyber-title {
+   .cyber-title {
     position: relative;
     text-align: center;
     color: #00ffaa;
-    /* Делаем мощное двойное свечение текста */
-    text-shadow: 0 0 5px #00ffaa, 0 0 15px #00ffaa, 0 0 30px #00ffaa;
-    
+    text-shadow: 0 0 8px #00ffaa, 0 0 15px #00ffaa;
     font-size: 1.3em;
     font-family: 'Courier New', monospace;
     word-break: break-word;
-    line-height: 1.4;
-    padding: 25px 15px;
-    margin-bottom: 30px;
+    line-height: 1.3;
     
-    /* Градиентный фон для глубины */
-    background: linear-gradient(180deg, rgba(0, 50, 100, 0.6) 0%, rgba(0, 20, 50, 0.3) 100%);
+    /* Отступы внутри, чтобы текст не наезжал на новые линии */
+    padding: 40px 20px; 
+    margin: 30px 0;
     
-    /* Основная синяя рамка с ярким свечением */
-    border: 2px solid #00aaff;
-    box-shadow: 
-      0 0 20px rgba(0, 170, 255, 0.6), 
-      inset 0 0 20px rgba(0, 170, 255, 0.3);
-    border-radius: 8px;
-    
-    /* Плавные переходы */
-    transition: all 0.3s ease;
+    /* Оставляем легкую базовую рамку и фон */
+    border: 1px solid rgba(0, 170, 255, 0.3);
+    background: linear-gradient(180deg, rgba(0, 50, 100, 0.4) 0%, rgba(0, 20, 50, 0.2) 100%);
+    border-radius: 4px;
+    box-shadow: inset 0 0 20px rgba(0, 170, 255, 0.1);
+  }
+
+  /* --- Рисуем верхнюю и нижнюю скобки --- */
+  .cyber-title::before,
+  .cyber-title::after {
+    content: '';
+    position: absolute;
+    left: 15px; /* Отступ от левого края */
+    right: 15px; /* Отступ от правого края */
+    height: 15px; /* Высота скобки */
+    pointer-events: none;
+    /* Свечение для скобок */
+    filter: drop-shadow(0 0 6px #00ffaa); 
+  }
+
+  /* Верхняя скобка (напоминает букву П) */
+  .cyber-title::before {
+    top: 10px;
+    border-top: 3px solid #00ffaa;
+    border-left: 3px solid #00ffaa;
+    border-right: 3px solid #00ffaa;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+  }
+
+  /* Нижняя скобка (напоминает букву L, перевернутую) */
+  .cyber-title::after {
+    bottom: 10px;
+    border-bottom: 3px solid #00ffaa;
+    border-left: 3px solid #00ffaa;
+    border-right: 3px solid #00ffaa;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+  }
+
+  @media (min-width: 768px) {
+    .cyber-title { font-size: 1.8em; padding: 50px 30px; }
+    .cyber-title::before, .cyber-title::after { left: 20px; right: 20px; height: 20px; }
   }
 
   /* Эффект "уголков" (киберпанк-рамка) */
