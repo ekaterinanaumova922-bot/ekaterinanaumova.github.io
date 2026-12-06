@@ -42,21 +42,67 @@
 
   /* --- ЗАГОЛОВОК --- */
   .cyber-title {
+    position: relative;
     text-align: center;
     color: #00ffaa;
-    /* Двойное свечение для текста */
-    text-shadow: 0 0 8px #00ffaa, 0 0 15px #00ffaa;
-    font-size: 1.2em;
-    margin-bottom: 25px;
-    border: 2px solid #00aaff; 
-    padding: 15px 10px;
-    background: rgba(0, 50, 100, 0.5);
-    border-radius: 8px;
-    font-family: 'Courier New', monospace; 
+    /* Делаем мощное двойное свечение текста */
+    text-shadow: 0 0 5px #00ffaa, 0 0 15px #00ffaa, 0 0 30px #00ffaa;
+    
+    font-size: 1.3em;
+    font-family: 'Courier New', monospace;
     word-break: break-word;
-    line-height: 1.3;
-    /* Свечение самой рамки заголовка */
-    box-shadow: 0 0 15px rgba(0, 170, 255, 0.5), inset 0 0 10px rgba(0, 170, 255, 0.3);
+    line-height: 1.4;
+    padding: 25px 15px;
+    margin-bottom: 30px;
+    
+    /* Градиентный фон для глубины */
+    background: linear-gradient(180deg, rgba(0, 50, 100, 0.6) 0%, rgba(0, 20, 50, 0.3) 100%);
+    
+    /* Основная синяя рамка с ярким свечением */
+    border: 2px solid #00aaff;
+    box-shadow: 
+      0 0 20px rgba(0, 170, 255, 0.6), 
+      inset 0 0 20px rgba(0, 170, 255, 0.3);
+    border-radius: 8px;
+    
+    /* Плавные переходы */
+    transition: all 0.3s ease;
+  }
+
+  /* Эффект "уголков" (киберпанк-рамка) */
+  .cyber-title::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    border: 2px solid transparent;
+    /* Рисуем только углы (длина углов 20px) */
+    background: 
+      linear-gradient(to right, #00ffaa 20px, transparent 20px) top left no-repeat,
+      linear-gradient(to down, #00ffaa 20px, transparent 20px) top left no-repeat,
+      linear-gradient(to left, #00ffaa 20px, transparent 20px) top right no-repeat,
+      linear-gradient(to down, #00ffaa 20px, transparent 20px) top right no-repeat,
+      linear-gradient(to right, #00ffaa 20px, transparent 20px) bottom left no-repeat,
+      linear-gradient(to up, #00ffaa 20px, transparent 20px) bottom left no-repeat,
+      linear-gradient(to left, #00ffaa 20px, transparent 20px) bottom right no-repeat,
+      linear-gradient(to up, #00ffaa 20px, transparent 20px) bottom right no-repeat;
+    background-size: 2px 100%, 100% 2px, 2px 100%, 100% 2px, 2px 100%, 100% 2px, 2px 100%, 100% 2px;
+    border-radius: 8px;
+    z-index: 1;
+    pointer-events: none;
+    /* Свечение для уголков */
+    filter: drop-shadow(0 0 4px #00ffaa);
+  }
+
+  /* Легкая пульсация при наведении (чтобы оживить) */
+  .cyber-title:hover {
+    box-shadow: 
+      0 0 30px rgba(0, 170, 255, 0.8), 
+      inset 0 0 25px rgba(0, 170, 255, 0.5);
+    border-color: #00ffaa;
+  }
+
+  @media (min-width: 768px) {
+    .cyber-title { font-size: 1.8em; padding: 30px 20px; }
   }
 
   @media (min-width: 768px) {
