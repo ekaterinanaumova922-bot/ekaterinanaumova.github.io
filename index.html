@@ -18,49 +18,45 @@
 (set: $has_backup to false)
 }
 &lt;style&gt;
-  .cyber-container {
-    font-family: &#39;Courier New&#39;, monospace;
+    .cyber-container {
+    font-family: 'Courier New', monospace;
     background: linear-gradient(135deg, #0a0a2a 0%, #1a1a3a 100%);
     color: #00ff00;
     padding: 2em;
     border-radius: 15px;
     border: 2px solid #00aaff;
-    box-shadow: 0 0 30px rgba(0, 100, 255, 0.5);
-    min-height: 500px;
+    
+    /* Насыщенное свечение */
+    box-shadow: 0 0 40px rgba(0, 100, 255, 0.6), inset 0 0 20px rgba(0, 100, 255, 0.2);
+    
+    min-height: auto;
+    max-width: 850px !important; /* Ограничиваем ширину на ПК */
+    margin: 0 auto !important; 
+    box-sizing: border-box;
   }
+
+  /* Уменьшаем отступы по краям экрана */
+  tw-story {
+    padding: 2% 2% !important; 
+  }
+
+  /* --- ЗАГОЛОВОК --- */
   .cyber-title {
     text-align: center;
     color: #00ffaa;
-    text-shadow: 0 0 10px #00ffaa;
+    /* Двойное свечение для текста */
+    text-shadow: 0 0 8px #00ffaa, 0 0 15px #00ffaa;
     font-size: 1.2em;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     border: 2px solid #00aaff; 
     padding: 15px 10px;
-    background: rgba(0, 50, 100, 0.3);
+    background: rgba(0, 50, 100, 0.5);
     border-radius: 8px;
     font-family: 'Courier New', monospace; 
     word-break: break-word;
     line-height: 1.3;
-  }
-  @media (min-width: 768px) {
-    .cyber-title { font-size: 1.6em; padding: 20px; }
-  }
-  @media (min-width: 1200px) {
-    .cyber-title { font-size: 1.8em; }
-  }
-  .cyber-title {
-    text-align: center;
-    color: #00ffaa;
-    text-shadow: 0 0 10px #00ffaa;
-    font-size: 1.2em; /* На телефоне размер меньше */
-    margin-bottom: 20px;
-    border: 2px solid #00aaff; 
-    padding: 15px 10px;
-    background: rgba(0, 50, 100, 0.3);
-    border-radius: 8px;
-    font-family: 'Courier New', monospace; 
-    word-break: break-word;
-    line-height: 1.3;
+    /* Свечение самой рамки заголовка */
+    box-shadow: 0 0 15px rgba(0, 170, 255, 0.5), inset 0 0 10px rgba(0, 170, 255, 0.3);
   }
 
   @media (min-width: 768px) {
@@ -70,26 +66,29 @@
     .cyber-title { font-size: 1.8em; }
   }
   
-   .warning-box {
+  /* --- ПРЕДУПРЕЖДЕНИЯ (КРАСНЫЕ) --- */
+  .warning-box {
     background: rgba(255, 50, 50, 0.25);
     border: 1px solid #ff3366;
     padding: 15px;
     border-radius: 8px;
     margin: 20px 0;
     color: #ffcc00;
-    /* Добавляем красное неоновое свечение */
-    box-shadow: 0 0 10px rgba(255, 51, 102, 0.3), inset 0 0 10px rgba(255, 51, 102, 0.1);
-  }
- .info-box {
+    box-shadow: 0 0 12px rgba(255, 51, 102, 0.4), inset 0 0 10px rgba(255, 51, 102, 0.2);
+  } 
+
+  /* --- ИНФОРМАЦИЯ (СИНИЕ) --- */
+  .info-box {
     background: rgba(0, 100, 255, 0.25);
     border: 1px solid #00aaff;
     padding: 15px;
     border-radius: 8px;
     margin: 20px 0;
     color: #ffffff;
-    /* Добавляем неоновое свечение */
     box-shadow: 0 0 10px rgba(0, 170, 255, 0.3), inset 0 0 10px rgba(0, 170, 255, 0.1);
   }
+
+  /* --- КНОПКИ ВЫБОРА --- */
   .choice-box {
     background: rgba(0, 100, 255, 0.15);
     padding: 12px 15px;
@@ -97,31 +96,29 @@
     border: 1px solid #00aaff;
     margin: 12px 0;
     cursor: pointer;
-    transition: all 0.3s ease; /* Плавная анимация */
+    transition: all 0.3s ease;
     box-shadow: 0 0 5px rgba(0, 170, 255, 0.2);
   }
     
   .choice-box:hover {
     background: rgba(0, 150, 255, 0.35);
     transform: translateX(5px);
-    box-shadow: 0 0 15px rgba(0, 170, 255, 0.6); /* Яркая вспышка при наведении */
-    border-color: #00ffaa; /* Рамка меняет цвет на неоново-зеленый */
+    box-shadow: 0 0 15px rgba(0, 170, 255, 0.6); 
+    border-color: #00ffaa; 
   }
-  .choice-box:hover {
-    background: rgba(0, 150, 255, 0.3);
-    transform: translateX(5px);
-  }
+
+  /* --- ТЕКСТ ТЕРМИНАЛА --- */
   .terminal-text {
     color: #00aaff;
     line-height: 1.8;
-    font-family: &#39;Consolas&#39;, monospace;
+    font-family: 'Consolas', 'Courier New', monospace;
+    text-shadow: 0 0 2px rgba(0, 170, 255, 0.5);
   }
-  .success {
-    color: #00ffaa;
-  }
-  .error {
-    color: #ff3366;
-  }
+
+  .success { color: #00ffaa; }
+  .error { color: #ff3366; }
+
+  /* --- ПАЗЛ (ФРАГМЕНТЫ) --- */
   .puzzle-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -140,10 +137,17 @@
   .puzzle-active {
     background: rgba(0, 255, 170, 0.3);
     color: #00ffaa;
+    box-shadow: 0 0 10px rgba(0, 255, 170, 0.4); /* Свечение для собранных деталей */
   }
   .puzzle-inactive {
     background: rgba(255, 50, 50, 0.2);
     color: #ff3366;
+  }
+
+  /* --- ПРИНУДИТЕЛЬНЫЙ ШРИФТ --- */
+  .cyber-container, .cyber-container *, 
+  .warning-box *, .info-box *, .choice-box * {
+    font-family: 'Courier New', monospace !important;
   }
 &lt;/style&gt;
 
